@@ -1,0 +1,788 @@
+{
+  "rules": [
+    {
+      "lease": false,
+      "log": false,
+      "marker": "no",
+      "world": "one region",
+      "situations": 2302,
+      "problems": {
+        "own write not visible": [
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 0 there",
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "reader 1 puts version 0 into the cache",
+          "reader 2 finds version 0 in the cache"
+        ],
+        "old value forever": [
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 1 there",
+          "writer 2 changes the main database to version 2",
+          "writer 2 deletes the entry in the cache",
+          "reader 2 finds nothing and turns to the main database",
+          "reader 2 reads version 2 there",
+          "reader 2 puts version 2 into the cache",
+          "reader 1 puts version 1 into the cache"
+        ]
+      }
+    },
+    {
+      "lease": false,
+      "log": false,
+      "marker": "no",
+      "world": "one region, writers may die",
+      "situations": 3690,
+      "problems": {
+        "own write not visible": [
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 0 there",
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "reader 1 puts version 0 into the cache",
+          "reader 2 finds version 0 in the cache"
+        ],
+        "old value forever": [
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 1 there",
+          "writer 2 changes the main database to version 2",
+          "writer 2 dies before it can delete the entry",
+          "reader 1 puts version 1 into the cache",
+          "reader 2 finds version 1 in the cache"
+        ]
+      }
+    },
+    {
+      "lease": false,
+      "log": false,
+      "marker": "no",
+      "world": "second region",
+      "situations": 6364,
+      "problems": {
+        "own write not visible": [
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "reader 1 finds nothing and turns to the copy",
+          "reader 1 reads version 0 there",
+          "reader 1 puts version 0 into the cache"
+        ],
+        "old value forever": [
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "writer 2 changes the main database to version 2",
+          "version 1 arrives at the copy",
+          "reader 1 finds nothing and turns to the copy",
+          "writer 2 deletes the entry in the cache",
+          "reader 1 reads version 1 there",
+          "version 2 arrives at the copy",
+          "reader 2 finds nothing and turns to the copy",
+          "reader 2 reads version 2 there",
+          "reader 2 puts version 2 into the cache",
+          "reader 1 puts version 1 into the cache"
+        ]
+      }
+    },
+    {
+      "lease": false,
+      "log": false,
+      "marker": "no",
+      "world": "second region, writers may die",
+      "situations": 9624,
+      "problems": {
+        "own write not visible": [
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "reader 1 finds nothing and turns to the copy",
+          "reader 1 reads version 0 there",
+          "reader 1 puts version 0 into the cache"
+        ],
+        "old value forever": [
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "writer 2 changes the main database to version 2",
+          "writer 2 dies before it can delete the entry",
+          "version 1 arrives at the copy",
+          "reader 1 finds nothing and turns to the copy",
+          "reader 1 reads version 1 there",
+          "version 2 arrives at the copy",
+          "reader 1 puts version 1 into the cache",
+          "reader 2 finds version 1 in the cache"
+        ]
+      }
+    },
+    {
+      "lease": false,
+      "log": false,
+      "marker": "flag",
+      "world": "second region",
+      "situations": 14993,
+      "problems": {
+        "own write not visible": [
+          "writer 1 sets the marker",
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 0 there",
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "reader 1 puts version 0 into the cache",
+          "reader 2 finds version 0 in the cache"
+        ],
+        "old value forever": [
+          "writer 1 sets the marker",
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "writer 2 sets the marker",
+          "version 1 arrives at the copy",
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 1 there",
+          "writer 2 changes the main database to version 2",
+          "writer 2 deletes the entry in the cache",
+          "version 2 arrives at the copy",
+          "reader 2 finds nothing and turns to the main database",
+          "reader 2 reads version 2 there",
+          "reader 2 puts version 2 into the cache",
+          "reader 1 puts version 1 into the cache"
+        ]
+      }
+    },
+    {
+      "lease": false,
+      "log": false,
+      "marker": "flag",
+      "world": "second region, writers may die",
+      "situations": 24979,
+      "problems": {
+        "own write not visible": [
+          "writer 1 sets the marker",
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 0 there",
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "reader 1 puts version 0 into the cache",
+          "reader 2 finds version 0 in the cache"
+        ],
+        "old value forever": [
+          "writer 1 sets the marker",
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "writer 2 sets the marker",
+          "version 1 arrives at the copy",
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 1 there",
+          "writer 2 changes the main database to version 2",
+          "writer 2 dies before it can delete the entry",
+          "version 2 arrives at the copy",
+          "reader 1 puts version 1 into the cache",
+          "reader 2 finds version 1 in the cache"
+        ]
+      }
+    },
+    {
+      "lease": false,
+      "log": false,
+      "marker": "count",
+      "world": "second region",
+      "situations": 14993,
+      "problems": {
+        "own write not visible": [
+          "writer 1 sets the marker",
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 0 there",
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "reader 1 puts version 0 into the cache",
+          "reader 2 finds version 0 in the cache"
+        ],
+        "old value forever": [
+          "writer 1 sets the marker",
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "writer 2 sets the marker",
+          "version 1 arrives at the copy",
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 1 there",
+          "writer 2 changes the main database to version 2",
+          "writer 2 deletes the entry in the cache",
+          "version 2 arrives at the copy",
+          "reader 2 finds nothing and turns to the main database",
+          "reader 2 reads version 2 there",
+          "reader 2 puts version 2 into the cache",
+          "reader 1 puts version 1 into the cache"
+        ]
+      }
+    },
+    {
+      "lease": false,
+      "log": false,
+      "marker": "count",
+      "world": "second region, writers may die",
+      "situations": 24979,
+      "problems": {
+        "own write not visible": [
+          "writer 1 sets the marker",
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 0 there",
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "reader 1 puts version 0 into the cache",
+          "reader 2 finds version 0 in the cache"
+        ],
+        "old value forever": [
+          "writer 1 sets the marker",
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "writer 2 sets the marker",
+          "version 1 arrives at the copy",
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 1 there",
+          "writer 2 changes the main database to version 2",
+          "writer 2 dies before it can delete the entry",
+          "version 2 arrives at the copy",
+          "reader 1 puts version 1 into the cache",
+          "reader 2 finds version 1 in the cache"
+        ]
+      }
+    },
+    {
+      "lease": false,
+      "log": true,
+      "marker": "no",
+      "world": "one region",
+      "situations": 7282,
+      "problems": {
+        "own write not visible": [
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 0 there",
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "reader 1 puts version 0 into the cache",
+          "reader 2 finds version 0 in the cache"
+        ],
+        "old value forever": [
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "the log deletes the entry",
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 1 there",
+          "writer 2 changes the main database to version 2",
+          "writer 2 deletes the entry in the cache",
+          "the log deletes the entry",
+          "reader 2 finds nothing and turns to the main database",
+          "reader 2 reads version 2 there",
+          "reader 2 puts version 2 into the cache",
+          "reader 1 puts version 1 into the cache"
+        ]
+      }
+    },
+    {
+      "lease": false,
+      "log": true,
+      "marker": "no",
+      "world": "one region, writers may die",
+      "situations": 12342,
+      "problems": {
+        "own write not visible": [
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 0 there",
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "reader 1 puts version 0 into the cache",
+          "reader 2 finds version 0 in the cache"
+        ],
+        "old value forever": [
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "the log deletes the entry",
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 1 there",
+          "writer 2 changes the main database to version 2",
+          "writer 2 dies before it can delete the entry",
+          "the log deletes the entry",
+          "reader 1 puts version 1 into the cache",
+          "reader 2 finds version 1 in the cache"
+        ]
+      }
+    },
+    {
+      "lease": false,
+      "log": true,
+      "marker": "no",
+      "world": "second region",
+      "situations": 17242,
+      "problems": {
+        "own write not visible": [
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "reader 1 finds nothing and turns to the copy",
+          "reader 1 reads version 0 there",
+          "reader 1 puts version 0 into the cache"
+        ],
+        "old value forever": [
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "writer 2 changes the main database to version 2",
+          "version 1 arrives at the copy",
+          "the log deletes the entry",
+          "reader 1 finds nothing and turns to the copy",
+          "writer 2 deletes the entry in the cache",
+          "reader 1 reads version 1 there",
+          "version 2 arrives at the copy",
+          "the log deletes the entry",
+          "reader 2 finds nothing and turns to the copy",
+          "reader 2 reads version 2 there",
+          "reader 2 puts version 2 into the cache",
+          "reader 1 puts version 1 into the cache"
+        ]
+      }
+    },
+    {
+      "lease": false,
+      "log": true,
+      "marker": "no",
+      "world": "second region, writers may die",
+      "situations": 27190,
+      "problems": {
+        "own write not visible": [
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "reader 1 finds nothing and turns to the copy",
+          "reader 1 reads version 0 there",
+          "reader 1 puts version 0 into the cache"
+        ],
+        "old value forever": [
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "writer 2 changes the main database to version 2",
+          "writer 2 dies before it can delete the entry",
+          "version 1 arrives at the copy",
+          "the log deletes the entry",
+          "reader 1 finds nothing and turns to the copy",
+          "reader 1 reads version 1 there",
+          "version 2 arrives at the copy",
+          "the log deletes the entry",
+          "reader 1 puts version 1 into the cache",
+          "reader 2 finds version 1 in the cache"
+        ]
+      }
+    },
+    {
+      "lease": false,
+      "log": true,
+      "marker": "flag",
+      "world": "second region",
+      "situations": 54919,
+      "problems": {
+        "own write not visible": [
+          "writer 1 sets the marker",
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 0 there",
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "reader 1 puts version 0 into the cache",
+          "reader 2 finds version 0 in the cache"
+        ],
+        "old value forever": [
+          "writer 1 sets the marker",
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "writer 2 sets the marker",
+          "writer 2 changes the main database to version 2",
+          "version 1 arrives at the copy",
+          "the log deletes the entry and the marker",
+          "reader 1 finds nothing and turns to the copy",
+          "writer 2 deletes the entry in the cache",
+          "reader 1 reads version 1 there",
+          "version 2 arrives at the copy",
+          "the log deletes the entry",
+          "reader 2 finds nothing and turns to the copy",
+          "reader 2 reads version 2 there",
+          "reader 2 puts version 2 into the cache",
+          "reader 1 puts version 1 into the cache"
+        ]
+      }
+    },
+    {
+      "lease": false,
+      "log": true,
+      "marker": "flag",
+      "world": "second region, writers may die",
+      "situations": 93169,
+      "problems": {
+        "own write not visible": [
+          "writer 1 sets the marker",
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 0 there",
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "reader 1 puts version 0 into the cache",
+          "reader 2 finds version 0 in the cache"
+        ],
+        "old value forever": [
+          "writer 1 sets the marker",
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "writer 2 sets the marker",
+          "writer 2 changes the main database to version 2",
+          "writer 2 dies before it can delete the entry",
+          "version 1 arrives at the copy",
+          "the log deletes the entry and the marker",
+          "reader 1 finds nothing and turns to the copy",
+          "reader 1 reads version 1 there",
+          "version 2 arrives at the copy",
+          "the log deletes the entry",
+          "reader 1 puts version 1 into the cache",
+          "reader 2 finds version 1 in the cache"
+        ]
+      }
+    },
+    {
+      "lease": false,
+      "log": true,
+      "marker": "count",
+      "world": "second region",
+      "situations": 38473,
+      "problems": {
+        "own write not visible": [
+          "writer 1 sets the marker",
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 0 there",
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "reader 1 puts version 0 into the cache",
+          "reader 2 finds version 0 in the cache"
+        ],
+        "old value forever": [
+          "writer 1 sets the marker",
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "writer 2 sets the marker",
+          "version 1 arrives at the copy",
+          "the log deletes the entry and the marker",
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 1 there",
+          "writer 2 changes the main database to version 2",
+          "writer 2 deletes the entry in the cache",
+          "version 2 arrives at the copy",
+          "the log deletes the entry and the marker",
+          "reader 2 finds nothing and turns to the copy",
+          "reader 2 reads version 2 there",
+          "reader 2 puts version 2 into the cache",
+          "reader 1 puts version 1 into the cache"
+        ]
+      }
+    },
+    {
+      "lease": false,
+      "log": true,
+      "marker": "count",
+      "world": "second region, writers may die",
+      "situations": 65873,
+      "problems": {
+        "own write not visible": [
+          "writer 1 sets the marker",
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 0 there",
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "reader 1 puts version 0 into the cache",
+          "reader 2 finds version 0 in the cache"
+        ],
+        "old value forever": [
+          "writer 1 sets the marker",
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "writer 2 sets the marker",
+          "version 1 arrives at the copy",
+          "the log deletes the entry and the marker",
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 1 there",
+          "writer 2 changes the main database to version 2",
+          "writer 2 dies before it can delete the entry",
+          "version 2 arrives at the copy",
+          "the log deletes the entry and the marker",
+          "reader 1 puts version 1 into the cache",
+          "reader 2 finds version 1 in the cache"
+        ]
+      }
+    },
+    {
+      "lease": true,
+      "log": false,
+      "marker": "no",
+      "world": "one region",
+      "situations": 2008,
+      "problems": {}
+    },
+    {
+      "lease": true,
+      "log": false,
+      "marker": "no",
+      "world": "one region, writers may die",
+      "situations": 3576,
+      "problems": {
+        "old value forever": [
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 1 there",
+          "writer 2 changes the main database to version 2",
+          "writer 2 dies before it can delete the entry",
+          "reader 1 puts version 1 into the cache",
+          "reader 2 finds version 1 in the cache"
+        ]
+      }
+    },
+    {
+      "lease": true,
+      "log": false,
+      "marker": "no",
+      "world": "second region",
+      "situations": 6096,
+      "problems": {
+        "own write not visible": [
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "reader 1 finds nothing and turns to the copy",
+          "reader 1 reads version 0 there",
+          "reader 1 puts version 0 into the cache"
+        ],
+        "old value forever": [
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "writer 2 changes the main database to version 2",
+          "writer 2 deletes the entry in the cache",
+          "version 1 arrives at the copy",
+          "reader 1 finds nothing and turns to the copy",
+          "reader 2 finds nothing and turns to the copy",
+          "reader 2 reads version 1 there",
+          "version 2 arrives at the copy",
+          "reader 1 reads version 2 there",
+          "reader 2 puts version 1 into the cache",
+          "reader 1 may not fill the cache any more"
+        ]
+      }
+    },
+    {
+      "lease": true,
+      "log": false,
+      "marker": "no",
+      "world": "second region, writers may die",
+      "situations": 9800,
+      "problems": {
+        "own write not visible": [
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "reader 1 finds nothing and turns to the copy",
+          "reader 1 reads version 0 there",
+          "reader 1 puts version 0 into the cache"
+        ],
+        "old value forever": [
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "writer 2 changes the main database to version 2",
+          "writer 2 dies before it can delete the entry",
+          "version 1 arrives at the copy",
+          "reader 1 finds nothing and turns to the copy",
+          "reader 1 reads version 1 there",
+          "version 2 arrives at the copy",
+          "reader 1 puts version 1 into the cache",
+          "reader 2 finds version 1 in the cache"
+        ]
+      }
+    },
+    {
+      "lease": true,
+      "log": false,
+      "marker": "flag",
+      "world": "second region",
+      "situations": 12259,
+      "problems": {}
+    },
+    {
+      "lease": true,
+      "log": false,
+      "marker": "flag",
+      "world": "second region, writers may die",
+      "situations": 22385,
+      "problems": {
+        "old value forever": [
+          "writer 1 sets the marker",
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "writer 2 sets the marker",
+          "version 1 arrives at the copy",
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 1 there",
+          "writer 2 changes the main database to version 2",
+          "writer 2 dies before it can delete the entry",
+          "version 2 arrives at the copy",
+          "reader 1 puts version 1 into the cache",
+          "reader 2 finds version 1 in the cache"
+        ]
+      }
+    },
+    {
+      "lease": true,
+      "log": false,
+      "marker": "count",
+      "world": "second region",
+      "situations": 12259,
+      "problems": {}
+    },
+    {
+      "lease": true,
+      "log": false,
+      "marker": "count",
+      "world": "second region, writers may die",
+      "situations": 22385,
+      "problems": {
+        "old value forever": [
+          "writer 1 sets the marker",
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "writer 2 sets the marker",
+          "version 1 arrives at the copy",
+          "reader 1 finds nothing and turns to the main database",
+          "reader 1 reads version 1 there",
+          "writer 2 changes the main database to version 2",
+          "writer 2 dies before it can delete the entry",
+          "version 2 arrives at the copy",
+          "reader 1 puts version 1 into the cache",
+          "reader 2 finds version 1 in the cache"
+        ]
+      }
+    },
+    {
+      "lease": true,
+      "log": true,
+      "marker": "no",
+      "world": "one region",
+      "situations": 6594,
+      "problems": {}
+    },
+    {
+      "lease": true,
+      "log": true,
+      "marker": "no",
+      "world": "one region, writers may die",
+      "situations": 12004,
+      "problems": {}
+    },
+    {
+      "lease": true,
+      "log": true,
+      "marker": "no",
+      "world": "second region",
+      "situations": 15434,
+      "problems": {
+        "own write not visible": [
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "reader 1 finds nothing and turns to the copy",
+          "reader 1 reads version 0 there",
+          "reader 1 puts version 0 into the cache"
+        ]
+      }
+    },
+    {
+      "lease": true,
+      "log": true,
+      "marker": "no",
+      "world": "second region, writers may die",
+      "situations": 25640,
+      "problems": {
+        "own write not visible": [
+          "writer 1 changes the main database to version 1",
+          "writer 1 deletes the entry in the cache",
+          "reader 1 finds nothing and turns to the copy",
+          "reader 1 reads version 0 there",
+          "reader 1 puts version 0 into the cache"
+        ]
+      }
+    },
+    {
+      "lease": true,
+      "log": true,
+      "marker": "flag",
+      "world": "second region",
+      "situations": 43449,
+      "problems": {
+        "own write not visible": [
+          "writer 1 sets the marker",
+          "writer 1 changes the main database to version 1",
+          "writer 2 sets the marker",
+          "writer 2 changes the main database to version 2",
+          "writer 2 deletes the entry in the cache",
+          "version 1 arrives at the copy",
+          "the log deletes the entry and the marker",
+          "reader 1 finds nothing and turns to the copy",
+          "reader 1 reads version 1 there",
+          "reader 1 puts version 1 into the cache"
+        ]
+      }
+    },
+    {
+      "lease": true,
+      "log": true,
+      "marker": "flag",
+      "world": "second region, writers may die",
+      "situations": 79483,
+      "problems": {
+        "own write not visible": [
+          "writer 1 sets the marker",
+          "writer 1 changes the main database to version 1",
+          "writer 2 sets the marker",
+          "writer 2 changes the main database to version 2",
+          "writer 2 deletes the entry in the cache",
+          "version 1 arrives at the copy",
+          "the log deletes the entry and the marker",
+          "reader 1 finds nothing and turns to the copy",
+          "reader 1 reads version 1 there",
+          "reader 1 puts version 1 into the cache"
+        ]
+      }
+    },
+    {
+      "lease": true,
+      "log": true,
+      "marker": "count",
+      "world": "second region",
+      "situations": 31349,
+      "problems": {}
+    },
+    {
+      "lease": true,
+      "log": true,
+      "marker": "count",
+      "world": "second region, writers may die",
+      "situations": 58303,
+      "problems": {}
+    }
+  ],
+  "herd": [
+    {
+      "way": "plain",
+      "queries": 3293,
+      "peak": 68,
+      "waited": 0.0027364589738902616,
+      "old": 0.023965829580016286
+    },
+    {
+      "way": "lease",
+      "queries": 66,
+      "peak": 1,
+      "waited": 0.0017402649204739436,
+      "old": 0.0
+    },
+    {
+      "way": "lease and old",
+      "queries": 66,
+      "peak": 1,
+      "waited": 5.484551845634722e-05,
+      "old": 0.05514467582974621
+    }
+  ]
+}
